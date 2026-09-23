@@ -1,10 +1,13 @@
 import uuid
 
 from sqlalchemy import String, DateTime, ForeignKey, Numeric
-from sqlalchemy.orm import Mapped, mapped_column
-
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.base import Base
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.models.credit_transaction import CreditTransaction
 
 class Payment(Base):
     __tablename__ = "payments"
@@ -42,4 +45,8 @@ class Payment(Base):
     created_at: Mapped[DateTime] = mapped_column(
         DateTime,
         nullable=False
+    )
+
+    credit_transaction: Mapped["CreditTransaction"] = relationship(
+       back_populates="payments"
     )

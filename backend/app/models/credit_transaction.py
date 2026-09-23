@@ -9,6 +9,8 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from app.models.customer import Customer
+    from app.models.credit_item import CreditItem
+    from app.models.payment import Payment
 
 
 class CreditTransaction(Base):
@@ -47,4 +49,16 @@ class CreditTransaction(Base):
     created_at: Mapped[DateTime] = mapped_column(
         DateTime,
         nullable=False
+    )
+
+    customer: Mapped["Customer"] = relationship(
+            back_populates="transactions"
+    )
+
+    items: Mapped[list["CreditItem"]] = relationship(
+        back_populates="credit_transaction"
+    )
+
+    payments: Mapped[list["Payment"]] = relationship(
+       back_populates="credit_transaction"
     )
