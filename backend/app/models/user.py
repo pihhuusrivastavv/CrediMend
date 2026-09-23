@@ -1,8 +1,7 @@
 import uuid
 
 from sqlalchemy import String, DateTime
-from sqlalchemy.orm import Mapped, mapped_column
-
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.base import Base
 
 
@@ -32,4 +31,9 @@ class User(Base):
     created_at: Mapped[DateTime] = mapped_column(
         DateTime,
         nullable=False
+    )
+
+    shop: Mapped["Shop"] = relationship(
+        back_populates="owner",
+        uselist=False
     )

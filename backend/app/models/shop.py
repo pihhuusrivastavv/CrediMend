@@ -1,9 +1,14 @@
 import uuid
 
 from sqlalchemy import String, Text, DateTime, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
-
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.base import Base
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.models.user import User
+    from app.models.customer import Customer
 
 
 class Shop(Base):
@@ -38,4 +43,12 @@ class Shop(Base):
     created_at: Mapped[DateTime] = mapped_column(
         DateTime,
         nullable=False
+    )
+    
+    owner: Mapped["User"] = relationship(
+         back_populates="shop"
+    )
+
+    customers: Mapped[list["Customer"]] = relationship(
+            back_populates="shop"
     )

@@ -1,9 +1,15 @@
 import uuid
 
 from sqlalchemy import String, Text, DateTime, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.base import Base
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.models.shop import Shop
+    from app.models.credit_transaction import CreditTransaction
 
 
 class Customer(Base):
@@ -38,3 +44,12 @@ class Customer(Base):
         DateTime,
         nullable=False
     )
+
+    transactions: Mapped[list["CreditTransaction"]] = relationship(
+                back_populates="customer"
+    )
+
+    shop: Mapped["Shop"] = relationship(
+        back_populates="customers"
+    )
+    
