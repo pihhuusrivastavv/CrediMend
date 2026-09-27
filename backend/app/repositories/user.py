@@ -42,3 +42,14 @@ def get_user_by_email(
         .filter(User.email == email)
         .first()
     )
+
+
+def get_user_by_supabase_id(
+    db: Session,
+    supabase_user_id: uuid.UUID
+):
+    return (
+        db.query(User)
+        .filter(User.supabase_user_id == supabase_user_id)
+        .first()
+    )

@@ -17,3 +17,9 @@ def verify_otp(email: str, token: str):
     })
 
     return response
+
+
+def get_supabase_user(access_token: str):
+    response = supabase.auth.get_user(access_token)
+
+    return response.user

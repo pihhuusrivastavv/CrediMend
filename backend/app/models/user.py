@@ -28,6 +28,11 @@ class User(Base):
         nullable=True
     )
 
+    supabase_user_id: Mapped[uuid.UUID | None] = mapped_column(
+      nullable=True,
+      unique=True
+    )
+
     created_at: Mapped[DateTime] = mapped_column(
         DateTime,
         nullable=False
