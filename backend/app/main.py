@@ -6,6 +6,7 @@ from app.api.user import router as user_router
 from app.api.transaction import router as transaction_router
 from app.api.shop import router as shop_router
 
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="CrediMend API",
@@ -13,6 +14,13 @@ app = FastAPI(
     version="1.0.0"
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(auth_router)
 app.include_router(customer_router)
@@ -26,3 +34,5 @@ def health_check():
         "status": "healthy",
         "service": "CrediMend API"
     }
+
+
