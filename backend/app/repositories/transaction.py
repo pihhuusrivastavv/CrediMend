@@ -26,3 +26,24 @@ def get_transactions_by_customer(db: Session, customer_id: UUID):
         .order_by(CreditTransaction.transaction_date.desc())
     )
     return db.execute(statement).scalars().all()
+
+def get_transactions_by_shop(
+    db: Session,
+    shop_id: UUID
+):
+    statement = (
+        select(CreditTransaction)
+        .join(
+            CreditTransaction.customer
+        )
+        .where(
+            CreditTransaction.customer.has(
+                shop_id=shop_id
+            )
+        )
+        .order_by(
+            CreditTransaction.transaction_date.desc()
+        )
+    )
+
+    return db.execute(statement).scalars().all()

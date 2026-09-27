@@ -53,8 +53,15 @@ def get_transaction_by_id(db: Session, transaction_id: UUID):
     return transaction
 
 
-def get_transactions_by_customer(db: Session, customer_id: UUID):
-    customer = customer_repository.get_customer_by_id(db, customer_id)
+def get_transactions_by_customer(
+    db: Session,
+    customer_id: UUID,
+    shop_id: UUID,
+):
+    customer = customer_repository.get_customer_by_id(
+        db,
+        customer_id,
+    )
 
     if customer is None:
         raise HTTPException(
@@ -62,6 +69,21 @@ def get_transactions_by_customer(db: Session, customer_id: UUID):
             detail="Customer not found",
         )
 
+    if customer.shop_id != shop_id:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Customer not found",
+        )
+
     return transaction_repository.get_transactions_by_customer(
-        db, customer_id
+        db,
+        customer_id,
+    )
+def get_transactions_by_shop(
+    db: Session,
+    shop_id: UUID,
+):
+    return transaction_repository.get_transactions_by_shop(
+        db,
+        shop_id,
     )

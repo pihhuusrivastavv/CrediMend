@@ -14,3 +14,4 @@ def get_shop_by_owner_id(
         .filter(Shop.owner_id == owner_id)
         .first()
     )
+
