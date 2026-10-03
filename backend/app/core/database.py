@@ -15,7 +15,8 @@ engine = create_engine(
     database_url.replace(
         "postgresql://",
         "postgresql+psycopg://"
-    )
+    ),
+    pool_pre_ping=True
 )
 
 SessionLocal = sessionmaker(

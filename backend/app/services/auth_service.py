@@ -1,9 +1,23 @@
 from app.core.supabase import supabase
 
 
-def send_otp(email: str):
+def send_signup_otp(email: str):
     response = supabase.auth.sign_in_with_otp({
-        "email": email
+        "email": email,
+        "options": {
+            "should_create_user": True
+        }
+    })
+
+    return response
+
+
+def send_signin_otp(email: str):
+    response = supabase.auth.sign_in_with_otp({
+        "email": email,
+        "options": {
+            "should_create_user": False
+        }
     })
 
     return response
