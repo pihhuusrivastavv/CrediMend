@@ -5,6 +5,7 @@ from app.api.customer import router as customer_router
 from app.api.user import router as user_router
 from app.api.transaction import router as transaction_router
 from app.api.shop import router as shop_router
+from app.api.whatsapp import router as whatsapp_router
 
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -27,6 +28,7 @@ app.include_router(customer_router)
 app.include_router(user_router)
 app.include_router(transaction_router)
 app.include_router(shop_router)
+app.include_router(whatsapp_router)
 
 @app.get("/health")
 def health_check():
