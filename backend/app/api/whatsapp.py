@@ -1,8 +1,15 @@
+
 import os
 import hmac
+import hashlib
+import json
 
-from fastapi import APIRouter, Query, HTTPException, Request
+from fastapi import APIRouter, Query, HTTPException, Request, Depends
 from fastapi.responses import PlainTextResponse
+from sqlalchemy.orm import Session
+
+from app.core.database import get_db
+from app.services.whatsapp_webhook_service import process_webhook_payload
 
 
 router = APIRouter(
@@ -38,11 +45,12 @@ def verify_whatsapp_webhook(
         detail="Webhook verification failed"
     )
 
-@router.post("")
-async def receive_whatsapp_webhook(request: Request):
-    import hashlib
-    import json
 
+@router.post("")
+async def receive_whatsapp_webhook(
+    request: Request,
+    db: Session = Depends(get_db)
+):
     app_secret = os.getenv("WHATSAPP_APP_SECRET")
 
     if not app_secret:
@@ -74,11 +82,24 @@ async def receive_whatsapp_webhook(request: Request):
         )
 
     try:
-        json.loads(body)
+        payload = json.loads(body)
+
+        if not isinstance(payload, dict):
+            raise ValueError("Invalid payload format")
+
     except (ValueError, UnicodeDecodeError):
         raise HTTPException(
             status_code=400,
             detail="Invalid JSON payload"
         )
 
-    return {"status": "received"}
+    try:
+        process_webhook_payload(db, payload)
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Webhook processing failed"
+        )
+
+    return {"status": "processed"}

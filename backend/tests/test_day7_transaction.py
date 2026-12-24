@@ -1,6 +1,6 @@
 
 from datetime import datetime
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
 
@@ -24,9 +24,9 @@ client = TestClient(app)
 
 def fake_get_user_by_supabase_id(db, supabase_user_id):
     return db.get(
-        User,
-        "ab8852f5-1cb8-4b67-8dfb-545658f6a743",
-    )
+    User,
+    UUID("ab8852f5-1cb8-4b67-8dfb-545658f6a743"),
+)
 
 
 user_repository.get_user_by_supabase_id = fake_get_user_by_supabase_id

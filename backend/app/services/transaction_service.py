@@ -21,7 +21,7 @@ def create_transaction(db: Session, transaction_data: TransactionCreate):
             detail="Customer not found",
         )
 
-    if transaction_data.transaction_date > datetime.now(timezone.utc):
+    if transaction_data.transaction_date > datetime.now():
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Transaction date cannot be in the future",
